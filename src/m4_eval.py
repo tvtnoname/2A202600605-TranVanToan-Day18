@@ -33,6 +33,9 @@ def evaluate_ragas(questions: list[str], answers: list[str],
     zeros = {"faithfulness": 0.0, "answer_relevancy": 0.0,
              "context_precision": 0.0, "context_recall": 0.0, "per_question": []}
     try:
+        import nest_asyncio
+        nest_asyncio.apply()
+
         from ragas import evaluate
         from ragas.metrics import faithfulness, answer_relevancy, context_precision, context_recall
         from datasets import Dataset
